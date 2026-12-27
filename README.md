@@ -17,10 +17,12 @@
 
 ## 快速启动
 
-需要安装 Docker Engine 和 Docker Compose。
+需要安装 Docker Engine 和 Docker Compose。先克隆本仓库，再在项目目录执行：
 
 ```bash
-docker compose up -d
+git clone https://github.com/huqingci1234/pingvin-share-x.git
+cd pingvin-share-x
+docker compose up -d --build
 ```
 
 默认访问地址：
