@@ -1,143 +1,58 @@
-<div align="center">
-  <img src="https://github.com/user-attachments/assets/b5bc0c1e-5641-4106-b322-a1b0f5448b0f" width="60"/>
-  
-  <h1>Pingvin Share X</h1>
+# 尤湖沿网盘
 
-  <p align="center">
+尤湖沿网盘是基于 [Pingvin Share X](https://github.com/smp46/pingvin-share-x) 二次开发的自托管文件存储与分享平台。
 
-![GitHub Release](https://img.shields.io/github/v/release/smp46/pingvin-share-x) [![Crowdin](https://badges.crowdin.net/pingvin-share-x/localized.svg)](https://crowdin.com/project/pingvin-share-x) ![Docker Pulls](https://img.shields.io/docker/pulls/smp46/pingvin-share-x) [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-%40smp46-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/smp46)
+本项目保留上游项目的核心文件处理能力，并在此基础上进行中文界面、默认配置和品牌适配。原项目版权及 BSD 2-Clause 许可证声明保留在 `LICENSE` 文件中。
 
-  </p>
-</div>
+## 功能
 
+- 文件上传、下载与链接分享
+- 分块上传，支持大文件传输
+- 分享密码、有效期和访问次数限制
+- 管理员后台、用户与分享管理
+- 本地磁盘存储
+- S3 兼容对象存储（可选）
+- 简体中文和多语言界面
+- 支持 Docker 部署
 
-Pingvin Share X is a fork of [Pingvin Share](https://github.com/stonith404/pingvin-share), a self-hosted file sharing platform and an alternative for WeTransfer.
+## 快速启动
 
-## Features
+需要安装 Docker Engine 和 Docker Compose。
 
-- Share files using a link
-- Unlimited file size (restricted only by disk space)
-- Set an expiration date for shares
-- Secure shares with visitor limits and passwords
-- Email recipients
-- Reverse shares
-- OIDC and LDAP authentication
-- Integration with ClamAV for security scans
-- Different file providers: local storage and S3
+```bash
+docker compose up -d
+```
 
-## Setup
+默认访问地址：
 
-### Installation with Docker (recommended)
+```
+http://localhost:3000
+```
 
-1. Download the `docker-compose.yml` file
-2. Run `docker compose up -d`
+首次启动后按页面提示完成管理员初始化。请立即设置强密码，并确认数据目录已持久化备份。
 
-The website is now listening on `http://localhost:3000`.
+## 数据持久化
 
-> [!TIP]
-> Checkout [stonith404/Pocket ID](https://github.com/stonith404/pocket-id), a user-friendly OIDC provider that lets you easily log in to services like Pingvin Share X using Passkeys. Made by the original creator of Pingvin Share.
+默认 Docker Compose 配置将应用数据保存在当前目录的 `./data`。请勿删除该目录；其中包含数据库和上传文件等运行数据。
 
-### Beta Channel (Testing)
+## 配置
 
-Pingvin Share X now has a beta, this is where all (non-time sensitive) bug fixes, features and other updates will go before reaching stable.
+可以通过管理后台调整应用名称、上传限制、存储方式、分享有效期和安全选项。也可以参考 `config.example.yaml` 使用配置文件。
 
-To use the Beta channel:
-1. Update the container image tag in your `docker-compose.yml` to `:beta`:
-   ```yaml
-   image: smp46/pingvin-share-x:beta
-   # or ghcr.io/smp46/pingvin-share-x:beta
-   ```
-2. Pull the latest beta image and recreate the container:
-   ```bash
-   docker compose pull
-   docker compose up -d
-   ```
+默认关闭公开注册，避免陌生用户自行创建账号。管理员可在确认安全策略后自行调整。
 
-> [!IMPORTANT]
-> If you encounter any bugs, regressions, or have any other feedback while running the beta version, please [open a GitHub Issue](https://github.com/smp46/pingvin-share-x/issues). Please ensure you specify the exact version (including the beta tag).
+## 大文件说明
 
-### Alternative Deployments
+项目采用分块上传机制。实际可上传大小由应用配置、反向代理限制、服务器磁盘空间或对象存储配额共同决定。部署时请同步检查反向代理的请求体大小和超时设置。
 
-Pingvin Share X can also be deployed through other platforms. For more information, see the [documentation](https://smp46.github.io/pingvin-share-x/setup/installation#alternative-deployments).
+## 开源许可与致谢
 
-## Documentation
+本项目基于 Pingvin Share X 开发。上游项目地址：
 
-For more installation options and advanced configurations, please refer to the [documentation](https://smp46.github.io/pingvin-share-x/).
+- https://github.com/smp46/pingvin-share-x
 
-## Sponsors
+原项目采用 BSD 2-Clause License。继续分发源码或二进制时，请保留原作者版权声明、许可证条件和免责声明。详见 [LICENSE](LICENSE)。
 
-If you find Pingvin Share X useful and would like to support its ongoing development and maintenance please consider becoming a sponsor! 
+## 项目仓库
 
-I would like to host a demo instance online for people to try out Pingvin, your sponsorship would make this possible.
-
-As a token of appreciation, sponsors can have their profile or company logo displayed right here in this section.
-
-### Our Awesome Sponsors
-
-| <a href="https://github.com/sponsors/smp46"><img src="https://github.com/images/modules/logos_page/GitHub-Mark.png" width="60px;" alt=""/><br /><sub><b>Your Name Here</b></sub></a> |
-| :---: |
-
-💖 Support the project via [GitHub Sponsors](https://github.com/sponsors/smp46)
-
-## Contributing
-
-All contributions are welcome, including issues, feature suggestions, pull requests and *translations*.
-
-### Translations
-
-This project supports 34 languages so far, an LLM is used to add most translations, 
-but you can help correct these or add more at [CrowdIn](https://crowdin.com/project/pingvin-share-x).
-
-### AI Usage Policy
-
-Anyone submitting code to this repo needs to read and comply with the project's [AI Usage Policy](https://github.com/smp46/pingvin-share-x/blob/main/AI_USAGE_POLICY.md). AI-generated code is welcome, but you need to understand it and explain it in your own words. Please respect the time of maintainers, submissions that do not comply will be closed.
-
-### Getting started
-
-If you have found a bug, have a suggestion or something else, please open an issue.
-
-### Submit a Pull Request
-
-Before you submit the pull request for review please ensure that
-
-- The pull request naming follows the [Conventional Commits specification](https://www.conventionalcommits.org):
-
-  `<type>[optional scope]: <description>`
-
-  example:
-
-  ```
-  feat(share): add password protection
-  ```
-
-  When `TYPE` can be:
-  - **feat** - is a new feature
-  - **doc** - documentation only changes
-  - **fix** - a bug fix
-  - **refactor** - code change that neither fixes a bug nor adds a feature
-
-- Your pull request has a detailed description, written by you
-- You run `npm run format` to format the code
-
-### Setup project
-
-#### Backend
-
-1. Open the `backend` folder
-2. Install the dependencies with `npm install`
-3. Push the database schema to the database by running `npx prisma db push`
-4. Seed the database with `npx prisma db seed`
-5. Start the backend with `npm run dev`
-
-#### Frontend
-
-1. Start the backend first
-2. Open the `frontend` folder
-3. Install the dependencies with `npm install`
-4. Start the frontend with `npm run dev`
-
-You're all set!
-
-#### Testing
-
-At the moment we only have system tests for the backend. To run these tests, run `npm run test:system` in the backend folder.
+https://github.com/huqingci1234/pingvin-share-x
