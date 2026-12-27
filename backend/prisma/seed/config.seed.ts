@@ -12,7 +12,7 @@ export const configVariables = {
   general: {
     appName: {
       type: "string",
-      defaultValue: "Pingvin Share X",
+      defaultValue: "尤湖沿网盘",
       secret: false,
     },
     appUrl: {
@@ -32,7 +32,7 @@ export const configVariables = {
     },
     defaultLanguage: {
       type: "string",
-      defaultValue: "en-US",
+      defaultValue: "zh-CN",
       secret: false,
     },
   },
@@ -53,7 +53,7 @@ export const configVariables = {
     },
     allowRegistration: {
       type: "boolean",
-      defaultValue: "true",
+      defaultValue: "false",
       secret: false,
     },
     allowUnauthenticatedShares: {
