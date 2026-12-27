@@ -18,14 +18,14 @@ export default {
   // END footer
 
   // /
-  "home.title": "<h>自建</h> 文件分享平台。",
-  "home.description": "您真的放心把文件交到第三方文件平台手中吗？",
-  "home.bullet.a.name": "自托管",
-  "home.bullet.a.description": "轻松使用私有服务器搭建文件分享平台。",
-  "home.bullet.b.name": "隐私",
-  "home.bullet.b.description": "您的文件只属于您，永远无法被第三方访问。",
-  "home.bullet.c.name": "完全无限",
-  "home.bullet.c.description": "您想上传多大的文件都可以。硬盘容量是您唯一的限制。",
+  "home.title": "<h>尤湖沿</h> 网盘",
+  "home.description": "简单、安全、便捷的个人文件存储与分享平台。",
+  "home.bullet.a.name": "自主掌控",
+  "home.bullet.a.description": "文件由您自己的存储空间保存和管理。",
+  "home.bullet.b.name": "安全分享",
+  "home.bullet.b.description": "支持分享密码、有效期和访问次数限制。",
+  "home.bullet.c.name": "大文件支持",
+  "home.bullet.c.description": "支持分块上传，文件大小取决于存储空间和服务器配置。",
   "home.button.start": "开始使用",
   "home.button.source": "源代码",
   // END /

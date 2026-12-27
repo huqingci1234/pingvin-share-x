@@ -24,10 +24,10 @@ const Intro = () => {
             <Logo height={80} width={80} />
           </Center>
           <Center>
-            <Title order={2}>Welcome to Pingvin Share X</Title>
+            <Title order={2}>欢迎使用尤湖沿网盘</Title>
           </Center>
           <Text>
-            If you enjoy Pingvin Share X please ⭐️ it on{" "}
+            尤湖沿网盘基于开源项目 Pingvin Share X 二次开发。原项目地址：{" "}
             <Anchor
               target="_blank"
               href="https://github.com/smp46/pingvin-share-x"
@@ -36,19 +36,19 @@ const Intro = () => {
             </Anchor>{" "}
           </Text>
           <Text>
-            You can also support development via{" "}
+            感谢原作者和开源社区的贡献。{" "}
             <Anchor target="_blank" href="https://github.com/sponsors/smp46">
               GitHub Sponsors ❤️
             </Anchor>{" "}
           </Text>
-          <Text>Enough talked, have fun with Pingvin Share X!</Text>
-          <Text mt="lg">How to you want to continue?</Text>
+          <Text>现在可以开始配置您的网盘了。</Text>
+          <Text mt="lg">接下来您想：</Text>
           <Stack>
             <Button href="/admin/config/general" component={Link}>
-              Customize configuration
+              配置网盘
             </Button>
             <Button href={homeRef} component={Link} variant="light">
-              Explore Pingvin Share X
+              进入网盘
             </Button>
           </Stack>
         </Stack>

@@ -4,7 +4,7 @@
 
 general:
   #Name of the application
-  appName: Pingvin Share X
+  appName: 尤湖沿网盘
   #On which URL Pingvin Share is available
   appUrl: http://localhost:3000
   #Whether to show the home page
@@ -12,7 +12,7 @@ general:
   #Whether to show sign-in and sign-up buttons on share and upload pages.
   showAuthButtons: "true"
   #This applies to all users, each user can still personalise their language in their profile.
-  defaultLanguage: en-US
+  defaultLanguage: zh-CN
 security:
   #Time after which a user must log in again (default: 3 months).
   sessionDuration: 3 months
@@ -21,7 +21,7 @@ security:
   #Whether to require users to verify their email address before being able to sign in. This can only be enabled if SMTP is activated.
   enableEmailVerification: "false"
   #Whether registration is allowed
-  allowRegistration: "true"
+  allowRegistration: "false"
   #Whether unauthenticated users can create shares
   allowUnauthenticatedShares: "false"
   #Allow administrators to access all shares, even if they are password protected, expired or deleted.

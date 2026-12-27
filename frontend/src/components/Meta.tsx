@@ -19,7 +19,7 @@ const Meta = ({
       <meta
         name="og:description"
         content={
-          description ?? "An open-source and self-hosted sharing platform."
+          description ?? "尤湖沿网盘：个人文件存储与分享平台。"
         }
       />
       <meta name="twitter:title" content={metaTitle} />

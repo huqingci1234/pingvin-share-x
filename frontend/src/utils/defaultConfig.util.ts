@@ -5,8 +5,8 @@ export function getDefaultConfig(): Config[] {
   return [
     {
       key: "general.appName",
-      value: "Pingvin Share X",
-      defaultValue: "Pingvin Share X",
+      value: "尤湖沿网盘",
+      defaultValue: "尤湖沿网盘",
       type: "string",
     },
     {
@@ -23,8 +23,8 @@ export function getDefaultConfig(): Config[] {
     },
     {
       key: "general.defaultLanguage",
-      value: "en-US",
-      defaultValue: "en-US",
+      value: "zh-CN",
+      defaultValue: "zh-CN",
       type: "string",
     },
     {
