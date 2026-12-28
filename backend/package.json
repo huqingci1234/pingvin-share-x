@@ -10,7 +10,8 @@
     "test:system": "prisma migrate reset -f && nest start & wait-on http://localhost:8080/api/configs && npx newman run ./test/newman-system-tests.json"
   },
   "prisma": {
-    "seed": "ts-node prisma/seed/config.seed.ts"
+    "seed": "ts-node prisma/seed/config.seed.ts",
+    "schema": "prisma-postgres/schema.prisma"
   },
   "overrides": {
     "handlebars": "^4.7.9",
