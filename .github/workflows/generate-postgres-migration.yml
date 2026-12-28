@@ -1,0 +1,39 @@
+name: Generate PostgreSQL baseline migration
+
+on:
+  push:
+    branches:
+      - fix/system-tests-test-only-registration
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci
+      - name: Generate PostgreSQL baseline
+        working-directory: backend
+        run: |
+          mkdir -p prisma-postgres/migrations/20261228000000_init
+          npx prisma migrate diff --from-empty --to-schema-datamodel prisma-postgres/schema.prisma --script > prisma-postgres/migrations/20261228000000_init/migration.sql
+      - name: Commit generated migration
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backend/prisma-postgres/migrations/20261228000000_init/migration.sql
+          if ! git diff --cached --quiet; then
+            git commit -m "feat(db): generate initial PostgreSQL migration"
+            git push
+          fi
