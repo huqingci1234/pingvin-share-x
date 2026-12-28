@@ -586,7 +586,7 @@ const prisma = new PrismaClient({
     db: {
       url:
         process.env.DATABASE_URL ||
-        "file:../data/pingvin-share.db?connection_limit=1",
+        "postgresql://postgres:postgres@127.0.0.1:5432/youhuyan_share?schema=public",
     },
   },
 });
