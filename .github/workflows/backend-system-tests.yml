@@ -40,6 +40,6 @@ jobs:
         working-directory: ./backend
         run: |
           npx prisma migrate reset -f --schema prisma-postgres/schema.prisma
-          node -e 'const {PrismaClient}=require("@prisma/client"); const p=new PrismaClient(); p.$executeRawUnsafe("DROP TABLE \\"_prisma_migrations\\"").finally(()=>p.$disconnect())'
+          node -e 'const {PrismaClient}=require("@prisma/client"); const p=new PrismaClient(); p.$executeRawUnsafe("DROP TABLE _prisma_migrations").finally(()=>p.$disconnect())'
           node scripts/baseline-existing-postgres.js
           npx prisma migrate status --schema prisma-postgres/schema.prisma
