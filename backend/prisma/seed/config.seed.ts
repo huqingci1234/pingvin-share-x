@@ -17,7 +17,7 @@ export const configVariables = {
     },
     appUrl: {
       type: "string",
-      defaultValue: process.env.APP_URL ?? "http://localhost:3000",
+      defaultValue: process.env.APP_URL ?? process.env.RENDER_EXTERNAL_URL ?? "http://localhost:3000",
       secret: false,
     },
     showHomePage: {
