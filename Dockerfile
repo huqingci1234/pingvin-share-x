@@ -55,6 +55,7 @@ RUN rm -rf ./node_modules/typescript \
            ./node_modules/.bin/esbuild
 COPY --from=backend-builder /opt/app/dist ./dist
 COPY --from=backend-builder /opt/app/prisma ./prisma
+COPY --from=backend-builder /opt/app/prisma-postgres ./prisma-postgres
 COPY --from=backend-builder /opt/app/package.json ./
 COPY --from=backend-builder /opt/app/tsconfig.json ./
 
