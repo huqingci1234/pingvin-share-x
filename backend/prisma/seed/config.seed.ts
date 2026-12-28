@@ -58,7 +58,7 @@ export const configVariables = {
     },
     allowUnauthenticatedShares: {
       type: "boolean",
-      defaultValue: "false",
+      defaultValue: process.env.ALLOW_UNAUTHENTICATED_SHARES ?? "true",
       secret: false,
     },
     allowAdminAccessAllShares: {
