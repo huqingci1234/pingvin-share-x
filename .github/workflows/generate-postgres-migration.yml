@@ -32,6 +32,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin "$GITHUB_REF_NAME"
           git add backend/prisma-postgres/migrations/20261228000000_init/migration.sql
           if ! git diff --cached --quiet; then
             git commit -m "feat(db): generate initial PostgreSQL migration"
