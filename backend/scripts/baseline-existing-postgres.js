@@ -36,8 +36,19 @@ async function main() {
     `;
 
     if (state.has_migrations) {
-      console.log("Prisma migration history already exists; baseline not needed.");
-      return;
+      const history = await prisma.$queryRaw`
+        SELECT migration_name, finished_at
+        FROM "_prisma_migrations"
+      `;
+      if (history.some((row) => row.migration_name === migrationName && row.finished_at)) {
+        console.log("Initial PostgreSQL migration is already recorded.");
+        return;
+      }
+      if (history.length > 0) {
+        throw new Error(
+          "Prisma migration history exists but the initial migration is not recorded; refusing to guess the database state.",
+        );
+      }
     }
 
     if (!state.has_user_table) {
@@ -71,7 +82,7 @@ async function main() {
     const checksum = createHash("sha256").update(migrationSql).digest("hex");
 
     await prisma.$executeRawUnsafe(`
-      CREATE TABLE "_prisma_migrations" (
+      CREATE TABLE IF NOT EXISTS "_prisma_migrations" (
         "id" VARCHAR(36) NOT NULL,
         "checksum" VARCHAR(64) NOT NULL,
         "finished_at" TIMESTAMPTZ,
