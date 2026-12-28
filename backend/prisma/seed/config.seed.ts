@@ -53,7 +53,7 @@ export const configVariables = {
     },
     allowRegistration: {
       type: "boolean",
-      defaultValue: "false",
+      defaultValue: process.env.NODE_ENV === "test" ? "true" : "false",
       secret: false,
     },
     allowUnauthenticatedShares: {
