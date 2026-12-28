@@ -71,6 +71,7 @@ export class ConfigService extends EventEmitter {
     if (this.yamlConfig) {
       await this.migrateInitUser();
     }
+    await this.migrateEnvironmentInitUser();
   }
 
   private async loadYamlConfig() {
@@ -149,6 +150,50 @@ export class ConfigService extends EventEmitter {
         isAdmin: this.yamlConfig.initUser.isAdmin,
       },
     });
+  }
+
+  private async migrateEnvironmentInitUser(): Promise<void> {
+    const username = process.env.INIT_ADMIN_USERNAME?.trim();
+    const email = process.env.INIT_ADMIN_EMAIL?.trim();
+    const password = process.env.INIT_ADMIN_PASSWORD;
+
+    if (!username && !email && !password) return;
+    if (!username || !email || !password) {
+      this.logger.warn(
+        "Initial admin environment variables are incomplete; skipping bootstrap.",
+      );
+      return;
+    }
+
+    const existingAdminCount = await this.prisma.user.count({
+      where: { isAdmin: true },
+    });
+    if (existingAdminCount > 0) {
+      this.logger.log(
+        "Skip environment initial admin creation; an administrator already exists.",
+      );
+      return;
+    }
+
+    const existingUser = await this.prisma.user.findFirst({
+      where: { OR: [{ username }, { email }] },
+    });
+    if (existingUser) {
+      this.logger.warn(
+        "Initial admin username or email already exists; skipping environment bootstrap.",
+      );
+      return;
+    }
+
+    await this.prisma.user.create({
+      data: {
+        username,
+        email,
+        password: await argon.hash(password),
+        isAdmin: true,
+      },
+    });
+    this.logger.log("Created initial administrator from environment variables.");
   }
 
   get(key: `${string}.${string}`): any {
