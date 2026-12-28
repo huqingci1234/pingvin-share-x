@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: postgres-baseline-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   generate:
     runs-on: ubuntu-latest
@@ -27,14 +31,26 @@ jobs:
         working-directory: backend
         run: |
           mkdir -p prisma-postgres/migrations/20261228000000_init
-          npx prisma migrate diff --from-empty --to-schema-datamodel prisma-postgres/schema.prisma --script > prisma-postgres/migrations/20261228000000_init/migration.sql
+          npx prisma migrate diff --from-empty --to-schema-datamodel prisma-postgres/schema.prisma --script > /tmp/postgres-initial-migration.sql
       - name: Commit generated migration
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git pull --rebase origin "$GITHUB_REF_NAME"
-          git add backend/prisma-postgres/migrations/20261228000000_init/migration.sql
-          if ! git diff --cached --quiet; then
+          for attempt in 1 2 3 4 5; do
+            git fetch origin "$GITHUB_REF_NAME"
+            git reset --hard FETCH_HEAD
+            mkdir -p backend/prisma-postgres/migrations/20261228000000_init
+            cp /tmp/postgres-initial-migration.sql backend/prisma-postgres/migrations/20261228000000_init/migration.sql
+            git add backend/prisma-postgres/migrations/20261228000000_init/migration.sql
+            if git diff --cached --quiet; then
+              echo "PostgreSQL migration is already present."
+              exit 0
+            fi
             git commit -m "feat(db): generate initial PostgreSQL migration"
-            git push
-          fi
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Could not push generated migration after retries."
+          exit 1
