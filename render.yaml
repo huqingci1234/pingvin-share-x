@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: youhuyan-temp-share
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: false
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: S3_ENABLED
+        value: "true"
+      - key: S3_ENDPOINT
+        value: "https://br-dry-union-blg58scy.storage.c-17.us-east-1.aws.neon.tech"
+      - key: S3_REGION
+        value: "us-east-1"
+      - key: S3_BUCKET_NAME
+        value: "youhuyan-temp-share"
+      - key: S3_ACCESS_KEY_ID
+        sync: false
+      - key: S3_SECRET_ACCESS_KEY
+        sync: false
+      - key: APP_NAME
+        value: "尤湖沿临时文件分享"
+      - key: ALLOW_UNAUTHENTICATED_SHARES
+        value: "true"
+      - key: INIT_ADMIN_USERNAME
+        sync: false
+      - key: INIT_ADMIN_EMAIL
+        sync: false
+      - key: INIT_ADMIN_PASSWORD
+        sync: false
