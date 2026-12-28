@@ -25,6 +25,9 @@ jobs:
       - name: Install backend dependencies
         working-directory: backend
         run: npm ci
+      - name: Generate PostgreSQL Prisma client
+        working-directory: backend
+        run: npx prisma generate --schema prisma-postgres/schema.prisma
       - name: Build backend
         working-directory: backend
         run: npm run build
