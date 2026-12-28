@@ -9,10 +9,33 @@ services:
       - 3000:3000
     environment:
       - TRUST_PROXY=false # Set to true if a reverse proxy is in front of the container
+      - DATABASE_URL=postgresql://youhuyan:local_dev_only@postgres:5432/youhuyan_share?schema=public
+    depends_on:
+      postgres:
+        condition: service_healthy
     volumes:
       - "./data:/opt/app/backend/data:rw,z"
       - "./data/images:/opt/app/frontend/public/img:rw,z"
   #      - "./config.yaml:/opt/app/config.yaml" # Add this line, if you want to configure pingvin-share-x via config file and not via UI
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: youhuyan-share-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: youhuyan
+      POSTGRES_PASSWORD: local_dev_only
+      POSTGRES_DB: youhuyan_share
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U youhuyan -d youhuyan_share"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres-data:
 
   # To add ClamAV, to scan your shares for malicious files,
   # see https://smp46.github.io/pingvin-share-x/setup/integrations/#clamav-docker-only

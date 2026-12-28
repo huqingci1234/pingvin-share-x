@@ -22,7 +22,7 @@ fi
 PORT=3333 HOSTNAME=0.0.0.0 node frontend/server.js &
 
 # Run the backend server
-cd backend && ./node_modules/.bin/prisma migrate deploy && node dist/prisma/seed/config.seed.js && node dist/src/main
+cd backend && node scripts/baseline-existing-postgres.js && ./node_modules/.bin/prisma migrate deploy --schema prisma-postgres/schema.prisma && node dist/prisma/seed/config.seed.js && node dist/src/main
 
 # Wait for all processes to finish
 wait -n

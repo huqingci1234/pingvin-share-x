@@ -12,7 +12,22 @@ jobs:
   system-tests:
     timeout-minutes: 15
     runs-on: ubuntu-latest
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/youhuyan_test?schema=public
     container: node:22
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: youhuyan_test
+        options: >-
+          --health-cmd "pg_isready -U postgres -d youhuyan_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
       - uses: actions/checkout@v3
       - name: Install Dependencies
@@ -21,3 +36,10 @@ jobs:
       - name: Run Server and Test with Newman
         working-directory: ./backend
         run: npm run test:system
+      - name: Verify existing PostgreSQL schema baseline
+        working-directory: ./backend
+        run: |
+          npx prisma migrate reset -f --schema prisma-postgres/schema.prisma
+          node -e 'const {PrismaClient}=require("@prisma/client"); const p=new PrismaClient(); p.$executeRawUnsafe("DROP TABLE _prisma_migrations").finally(()=>p.$disconnect())'
+          node scripts/baseline-existing-postgres.js
+          npx prisma migrate status --schema prisma-postgres/schema.prisma

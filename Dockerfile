@@ -25,7 +25,7 @@ RUN apk add openssl
 WORKDIR /opt/app
 COPY ./backend .
 COPY --from=backend-dependencies /opt/app/node_modules ./node_modules
-RUN npx prisma generate
+RUN npx prisma generate --schema prisma-postgres/schema.prisma
 RUN npm run build && npx tsc prisma/seed/config.seed.ts --outDir dist/prisma/seed --rootDir prisma/seed && npm prune --production
 
 # Stage 5: Final image
@@ -55,6 +55,8 @@ RUN rm -rf ./node_modules/typescript \
            ./node_modules/.bin/esbuild
 COPY --from=backend-builder /opt/app/dist ./dist
 COPY --from=backend-builder /opt/app/prisma ./prisma
+COPY --from=backend-builder /opt/app/prisma-postgres ./prisma-postgres
+COPY --from=backend-builder /opt/app/scripts ./scripts
 COPY --from=backend-builder /opt/app/package.json ./
 COPY --from=backend-builder /opt/app/tsconfig.json ./
 

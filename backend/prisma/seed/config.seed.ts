@@ -12,12 +12,12 @@ export const configVariables = {
   general: {
     appName: {
       type: "string",
-      defaultValue: "尤湖沿网盘",
+      defaultValue: process.env.APP_NAME ?? "尤湖沿临时文件分享",
       secret: false,
     },
     appUrl: {
       type: "string",
-      defaultValue: "http://localhost:3000",
+      defaultValue: process.env.APP_URL ?? process.env.RENDER_EXTERNAL_URL ?? "http://localhost:3000",
       secret: false,
     },
     showHomePage: {
@@ -53,12 +53,12 @@ export const configVariables = {
     },
     allowRegistration: {
       type: "boolean",
-      defaultValue: "false",
+      defaultValue: process.env.NODE_ENV === "test" ? "true" : "false",
       secret: false,
     },
     allowUnauthenticatedShares: {
       type: "boolean",
-      defaultValue: "false",
+      defaultValue: process.env.ALLOW_UNAUTHENTICATED_SHARES ?? "true",
       secret: false,
     },
     allowAdminAccessAllShares: {
@@ -495,19 +495,19 @@ export const configVariables = {
   s3: {
     enabled: {
       type: "boolean",
-      defaultValue: "false",
+      defaultValue: process.env.S3_ENABLED ?? "false",
     },
     endpoint: {
       type: "string",
-      defaultValue: "",
+      defaultValue: process.env.S3_ENDPOINT ?? "",
     },
     region: {
       type: "string",
-      defaultValue: "",
+      defaultValue: process.env.S3_REGION ?? "",
     },
     bucketName: {
       type: "string",
-      defaultValue: "",
+      defaultValue: process.env.S3_BUCKET_NAME ?? "",
     },
     bucketPath: {
       type: "string",
@@ -515,12 +515,12 @@ export const configVariables = {
     },
     key: {
       type: "string",
-      defaultValue: "",
+      defaultValue: process.env.S3_ACCESS_KEY_ID ?? "",
       secret: true,
     },
     secret: {
       type: "string",
-      defaultValue: "",
+      defaultValue: process.env.S3_SECRET_ACCESS_KEY ?? "",
       obscured: true,
     },
     useChecksum: {
@@ -586,7 +586,7 @@ const prisma = new PrismaClient({
     db: {
       url:
         process.env.DATABASE_URL ||
-        "file:../data/pingvin-share.db?connection_limit=1",
+        "postgresql://postgres:postgres@127.0.0.1:5432/youhuyan_share?schema=public",
     },
   },
 });
